@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order one is included, and the zero order added to the data in 2024 is excluded. Prime and composite positive orders both remain included.",
+      "clause": "positive-index",
+      "conclusion": "For every allowed order, the specified full integer product must divide the determinant of the gcd matrix of that order.",
+      "definitions": "The bound variable is the order of the square matrix and the input to both the totient power and its divisor sum.",
+      "dependencies": "The natural-number binder and inequality need no external theorem or source-specific restriction. Finite indexing and the divisor sum depend on this bound order.",
+      "hypotheses": "Strict positivity is the only hypothesis. The archived program enumerates the original sequence from one, while the later zero-index entry is identified as an addition.",
+      "nonvacuity": "Orders one, two, and four meet strict positivity, covering the singleton, prime, and composite cases without adding extra premises.",
+      "quantifiers": "The leading universal binder ranges over natural orders, and the implication restricts the claim exactly to the strictly positive ones.",
+      "scope_and_credit": "The positive-index divisibility claim is Sun’s original part one conjunct, as placed in the 2013 OEIS entry. The 2024 addition is credited separately to Alois P. Heinz.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries use the gcd of zero and the order. Negative differences are retained until the gcd, so they do not collapse to zero by natural subtraction.",
+      "clause": "gcd-determinant",
+      "conclusion": "The determinant in the final obligation is Matrix.det of the very integer matrix constructed in the anchored fragment, which is the source sequence value.",
+      "definitions": "Adding one to each finite index gives the labels from one through the order. Integer subtraction is taken before applying the gcd, and its nonnegative value is cast into the integer entry type.",
+      "dependencies": "The construction uses Mathlib finite indexing, integer gcd and integer matrix determinants. These are definitions and operations used to state the target.",
+      "hypotheses": "A positive order suffices to define the intended matrix. Below-diagonal, diagonal and above-diagonal entries are all permitted, with neither a sign nor a symmetry premise.",
+      "nonvacuity": "At order one both finite index types have a single element, yielding the integer matrix with single entry one and determinant one, as in the source example.",
+      "quantifiers": "For each allowed order, the matrix entry function is defined on every pair of row and column indices in the same finite type.",
+      "scope_and_credit": "The matrix is Sun’s definition in the Name and Mathematica sections of the 2013 OEIS entry. The fixed upstream module uses the same matrix for the separate prime-divisor claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the totient, the sole term of the divisor sum, and the power are all one. For prime and composite orders the same definition applies.",
+      "clause": "full-totient-factor",
+      "conclusion": "The complete candidate divisor is the totient power multiplied by the entire weighted divisor sum, with the product carried into the integer divisibility assertion.",
+      "definitions": "Nat.totient supplies the Euler function in the base, exponent, and terms of the sum. Nat.divisors supplies the indices and natural division gives the exact order-over-divisor quotient.",
+      "dependencies": "The factor uses Mathlib natural totient and divisors, powers, natural division and finite sums. Divisibility ensures the natural quotients represent the exact source fractions.",
+      "hypotheses": "Positivity makes the divisor set the intended finite set. Each denominator is a positive divisor, so the natural quotient is exact and no separate assumption is needed.",
+      "nonvacuity": "The positive divisor one is present for every allowed order and contributes the order itself, so the sum is nonempty and the factor uses genuine arithmetic data.",
+      "quantifiers": "The expression is built for each positive order. The inner sum ranges over every positive divisor of that order, including one and the order itself.",
+      "scope_and_credit": "Sun’s part one includes the full totient power. The later comment in the same entry gives the weaker row-sum divisibility and an exact prime-index formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the divisor and determinant both equal one. The same direction of integer divisibility is required for all larger positive orders.",
+      "clause": "integer-divisibility",
+      "conclusion": "The divisor is on the left and the determinant on the right. This asks for an integer quotient witnessing that the determinant is a multiple of the full product.",
+      "definitions": "The left operand is the integer image of the entire natural divisor expression. The right operand is the determinant over the integers of the fixed gcd matrix.",
+      "dependencies": "The final relation is ordinary integer divisibility on the cast product and Matrix.det. No imported theorem for the composite case is used to state the target.",
+      "hypotheses": "Strict positivity of the order is the only premise. Positivity of the determinant and bounds on its prime factors are separate assertions in the source.",
+      "nonvacuity": "The claim constrains actual determinant values at every positive order. The source’s determinant at order one is one, and its value at order two is three.",
+      "quantifiers": "The final divisibility requirement is imposed for every order meeting the single positive-index hypothesis, without restricting the prime or composite cases.",
+      "scope_and_credit": "The direction and full product come directly from Sun’s part one in OEIS A228884. The fixed Trureturing result proves the prime-divisor bound in part two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d11a07f1d2368fcaf822ebbbd3403746d12e3f90a4d3d07370739b463aa0a155",
+  "repository": "lean4human/L4H-20261211-001818-4AC6-GcdDeterminantTotientPowerDivisibility",
+  "reviewer_operation": "site-review-b5YsQ22rGp9t3fvD2L5dH-oGwShCoGSzXREZdiTDFis",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The requested proposition is the separately stated divisibility conjunct of part one in Sun’s OEIS A228884 entry. The Name and Mathematica program fix the matrix and determinant. The original indexing evidence and the dated edit distinguish the positive-order conjecture from the later empty-determinant entry. The audit covers the entire positive-order quantifier, the signed gcd matrix and integer determinant, both factors of the divisor and the direction of integer divisibility. Positivity is the other conjunct, and the composite prime-divisor bound is part two. The follow-up comment gives weaker row-sum divisibility and a formula for prime orders.",
+  "source_digest": "5dfe66cc1fd396d85f5b54610651e8a7c6160377ea05e3f784a37e6b970f4502",
+  "target_id": "proposition"
+}
