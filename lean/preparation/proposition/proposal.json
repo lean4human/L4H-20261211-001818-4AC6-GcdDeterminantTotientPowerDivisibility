@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index $n$ ranges over all positive integers.",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $M_n=(\\gcd(i-j,n))_{1\\le i,j\\le n}$ and let $a(n)=\\det M_n$.",
+      "id": "gcd-determinant",
+      "lean_fragment": "    let gcdMatrix : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n      (Int.gcd (((i.val : ℤ) + 1) - ((j.val : ℤ) + 1)) (n : ℤ) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\varphi$ for Euler's totient function. Sun conjectured that\n$$\n\\varphi(n)^{\\varphi(n)}\\left(\\sum_{d\\mid n}\\varphi(d)\\frac{n}{d}\\right)\\mid a(n).\n$$",
+      "id": "full-totient-factor",
+      "lean_fragment": "    let divisor : ℕ :=\n      Nat.totient n ^ Nat.totient n *\n        Finset.sum (Nat.divisors n) (fun d => Nat.totient d * (n / d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\varphi(n)^{\\varphi(n)}\\left(\\sum_{d\\mid n}\\varphi(d)\\frac{n}{d}\\right)\\mid a(n).\n$$",
+      "id": "integer-divisibility",
+      "lean_fragment": "(divisor : ℤ) ∣ Matrix.det gcdMatrix",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-96149c383e9dbcea9c38de7aa6b187884cd360fd",
+  "reading": {
+    "en": {
+      "contribution": "The statement identifies the complete divisor conjectured for every positive index. The formalization uses integer differences for the matrix entries, the positive divisors for the sum, and integer divisibility for the conclusion.",
+      "credit": "Zhi-Wei Sun posed the divisibility assertion in part one of the conjecture in OEIS entry A228884, dated September 6, 2013.",
+      "motivation": "For this matrix of greatest common divisors, each row has the same sum. Sun’s conjecture asks whether that common sum can be multiplied by Euler’s totient of the index raised to its own value and still give a divisor of the determinant.",
+      "statement": "For each positive integer $n$, let $M_n=(\\gcd(i-j,n))_{1\\le i,j\\le n}$ and let $a(n)=\\det M_n$. Write $\\varphi$ for Euler's totient function. Sun conjectured that\n$$\n\\varphi(n)^{\\varphi(n)}\\left(\\sum_{d\\mid n}\\varphi(d)\\frac{n}{d}\\right)\\mid a(n).\n$$",
+      "title": "Sun’s divisibility conjecture for the gcd determinant in OEIS A228884"
+    },
+    "zh": {
+      "contribution": "题面保留了适用于每个正整数指标的完整猜想因子。形式化对行列标号作整数减法，对指标的正因子求和，并在整数中表述整除关系。",
+      "credit": "孙智伟于二〇一三年九月六日在整数数列在线百科全书条目 A228884 的评论栏中提出该整除断言，见猜想第一项。",
+      "motivation": "这个最大公因数矩阵的各行之和相同。孙智伟猜想，把这个公共行和乘以指标的欧拉函数值的自身次幂，所得乘积仍能整除行列式。",
+      "statement": "对每个正整数 $n$，令 $M_n=(\\gcd(i-j,n))_{1\\le i,j\\le n}$，并令 $a(n)=\\det M_n$。记 $\\varphi$ 为欧拉函数。孙智伟猜想\n$$\n\\varphi(n)^{\\varphi(n)}\\left(\\sum_{d\\mid n}\\varphi(d)\\frac{n}{d}\\right)\\mid a(n).\n$$",
+      "title": "孙智伟关于 OEIS A228884 最大公因数行列式的整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-001818-4AC6-GcdDeterminantTotientPowerDivisibility",
+  "review_scope": {
+    "boundary_cases": "Order one is included, with the source giving determinant one and the divisor also equal to one. The later prepended zero-index term is outside the original positive-index divisibility question. Both prime and composite orders are in scope.",
+    "correspondence": {
+      "conclusion": "The product of the totient of the index raised to its own value and the sum of the totient of each divisor times its exact quotient divides the determinant in the integers.",
+      "correspondence": "Finite indices shifted by one recover the printed labels. Integer subtraction precedes the gcd. The divisor sum and power are formed in the natural numbers, then the entire product is cast to the integers.",
+      "definitions": "The determinant is computed from the square integer matrix of greatest common divisors of the signed row minus column and the index. The factor uses Euler’s totient and the sum over positive divisors.",
+      "hypotheses": "The order ranges over all positive integers. The original examples and program start at one, and the appended zero-index term was added separately in 2024.",
+      "reviewer": "site-review-b5YsQ22rGp9t3fvD2L5dH-oGwShCoGSzXREZdiTDFis",
+      "scope": "This is the explicit divisibility conjunct in Sun’s part one. The other conjunct asks for positivity. Part two concerns a strict bound on prime divisors at composite indices.",
+      "source_statement": "OEIS A228884, Comments, explicitly asks in part one whether the full product divides the determinant. The matrix is specified in the Name and by the Mathematica definition."
+    },
+    "dependencies": "The frozen Lean file imports only Mathlib and directly defines the proposition. Its operations use standard integer gcd, finite matrices and determinant, natural totient and divisors, finite sums, and integer divisibility.",
+    "domains": "The matrix order is a positive natural number. Both axes are indexed by the finite type of that order. The sum is over positive natural divisors, and the matrix entries, determinant and divisibility are integer-valued or interpreted over the integers.",
+    "nonvacuity": "The order one meets the sole hypothesis and yields a singleton matrix and a nonempty divisor sum. Orders two and four also meet the hypothesis, so both prime and composite orders occur.",
+    "preparer": "site-publication-96149c383e9dbcea9c38de7aa6b187884cd360fd",
+    "reviewer": "site-review-b5YsQ22rGp9t3fvD2L5dH-oGwShCoGSzXREZdiTDFis",
+    "source_sha256": "5dfe66cc1fd396d85f5b54610651e8a7c6160377ea05e3f784a37e6b970f4502",
+    "target_digest": "f2bd184626b304b614d6178186ef3a1953b6085d3d44ccc16c7bae4e9fad7552"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "OEIS A228884. Comments, the divisibility assertion in part (i) of the conjecture. The Name and Mathematica sections define the matrix.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the divisibility assertion in part (i) of the 2013 OEIS entry.",
+    "revision": "96149c383e9dbcea9c38de7aa6b187884cd360fd",
+    "sha256": "5dfe66cc1fd396d85f5b54610651e8a7c6160377ea05e3f784a37e6b970f4502"
+  },
+  "source_digest": "5dfe66cc1fd396d85f5b54610651e8a7c6160377ea05e3f784a37e6b970f4502",
+  "sources": {
+    "README.md": {
+      "sha256": "5dfe66cc1fd396d85f5b54610651e8a7c6160377ea05e3f784a37e6b970f4502"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    let gcdMatrix : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n      (Int.gcd (((i.val : ℤ) + 1) - ((j.val : ℤ) + 1)) (n : ℤ) : ℤ)\n    let divisor : ℕ :=\n      Nat.totient n ^ Nat.totient n *\n        Finset.sum (Nat.divisors n) (fun d => Nat.totient d * (n / d))\n    (divisor : ℤ) ∣ Matrix.det gcdMatrix\n",
+    "state": "preparing",
+    "target_digest": "f2bd184626b304b614d6178186ef3a1953b6085d3d44ccc16c7bae4e9fad7552"
+  },
+  "target_id": "proposition"
+}
