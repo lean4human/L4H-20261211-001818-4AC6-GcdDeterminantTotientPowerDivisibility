@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-001818-4AC6-GcdDeterminantTotientPowerDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $M_n=(\\gcd(i-j,n))_{1\\le i,j\\le n}$ and let $a(n)=\\det M_n$. Write $\\varphi$ for Euler's totient function. Sun conjectured that\n$$\n\\varphi(n)^{\\varphi(n)}\\left(\\sum_{d\\mid n}\\varphi(d)\\frac{n}{d}\\right)\\mid a(n).\n$$",
+          "title": "Sun’s divisibility conjecture for the gcd determinant in OEIS A228884",
+          "value": "The assertion gives a uniform integer divisor of the gcd determinant by combining the common row sum with a full power of Euler’s totient."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $M_n=(\\gcd(i-j,n))_{1\\le i,j\\le n}$，并令 $a(n)=\\det M_n$。记 $\\varphi$ 为欧拉函数。孙智伟猜想\n$$\n\\varphi(n)^{\\varphi(n)}\\left(\\sum_{d\\mid n}\\varphi(d)\\frac{n}{d}\\right)\\mid a(n).\n$$",
+          "title": "孙智伟关于 OEIS A228884 最大公因数行列式的整除猜想",
+          "value": "该断言把矩阵各行的公共行和与欧拉函数的指定次幂相乘，给出适用于所有正整数阶的行列式因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "OEIS A228884. Comments, the divisibility assertion in part (i) of the conjecture. The Name and Mathematica sections define the matrix.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the divisibility assertion in part (i) of the 2013 OEIS entry.",
+        "revision": "96149c383e9dbcea9c38de7aa6b187884cd360fd",
+        "sha256": "5dfe66cc1fd396d85f5b54610651e8a7c6160377ea05e3f784a37e6b970f4502"
+      },
+      "state": "preparing",
+      "target_digest": "f2bd184626b304b614d6178186ef3a1953b6085d3d44ccc16c7bae4e9fad7552"
+    }
+  }
 }
