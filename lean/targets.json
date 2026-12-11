@@ -24,6 +24,30 @@
           "value": "该断言把矩阵各行的公共行和与欧拉函数的指定次幂相乘，给出适用于所有正整数阶的行列式因子。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one is included, with the source giving determinant one and the divisor also equal to one. The later prepended zero-index term is outside the original positive-index divisibility question. Both prime and composite orders are in scope.",
+        "correspondence": {
+          "conclusion": "The product of the totient of the index raised to its own value and the sum of the totient of each divisor times its exact quotient divides the determinant in the integers.",
+          "correspondence": "Finite indices shifted by one recover the printed labels. Integer subtraction precedes the gcd. The divisor sum and power are formed in the natural numbers, then the entire product is cast to the integers.",
+          "definitions": "The determinant is computed from the square integer matrix of greatest common divisors of the signed row minus column and the index. The factor uses Euler’s totient and the sum over positive divisors.",
+          "hypotheses": "The order ranges over all positive integers. The original examples and program start at one, and the appended zero-index term was added separately in 2024.",
+          "reviewer": "site-review-b5YsQ22rGp9t3fvD2L5dH-oGwShCoGSzXREZdiTDFis",
+          "scope": "This is the explicit divisibility conjunct in Sun’s part one. The other conjunct asks for positivity. Part two concerns a strict bound on prime divisors at composite indices.",
+          "source_statement": "OEIS A228884, Comments, explicitly asks in part one whether the full product divides the determinant. The matrix is specified in the Name and by the Mathematica definition."
+        },
+        "dependencies": "The frozen Lean file imports only Mathlib and directly defines the proposition. Its operations use standard integer gcd, finite matrices and determinant, natural totient and divisors, finite sums, and integer divisibility.",
+        "domains": "The matrix order is a positive natural number. Both axes are indexed by the finite type of that order. The sum is over positive natural divisors, and the matrix entries, determinant and divisibility are integer-valued or interpreted over the integers.",
+        "evidence": {
+          "audit_sha256": "b0f9cc5d23c2d1f5f703d73f871bcc8ca972bc5d6deb12be68d268409013e089",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d11a07f1d2368fcaf822ebbbd3403746d12e3f90a4d3d07370739b463aa0a155"
+        },
+        "nonvacuity": "The order one meets the sole hypothesis and yields a singleton matrix and a nonempty divisor sum. Orders two and four also meet the hypothesis, so both prime and composite orders occur.",
+        "preparer": "site-publication-96149c383e9dbcea9c38de7aa6b187884cd360fd",
+        "reviewer": "site-review-b5YsQ22rGp9t3fvD2L5dH-oGwShCoGSzXREZdiTDFis",
+        "source_sha256": "5dfe66cc1fd396d85f5b54610651e8a7c6160377ea05e3f784a37e6b970f4502",
+        "target_digest": "f2bd184626b304b614d6178186ef3a1953b6085d3d44ccc16c7bae4e9fad7552"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "96149c383e9dbcea9c38de7aa6b187884cd360fd",
         "sha256": "5dfe66cc1fd396d85f5b54610651e8a7c6160377ea05e3f784a37e6b970f4502"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f2bd184626b304b614d6178186ef3a1953b6085d3d44ccc16c7bae4e9fad7552"
     }
   }
